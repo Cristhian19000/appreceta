@@ -1,8 +1,13 @@
 #!/usr/bin/env bash
-set -o errexit
+# Script de construcción para Django en Render
 
+set -o errexit  # Detiene la ejecución si ocurre un error
+
+# Instalar dependencias
 pip install -r requirements.txt
 
-python manage.py collectstatic --no-input
+# Recolectar archivos estáticos
+python manage.py collectstatic --noinput
 
-python manage.py migrate
+# Aplicar migraciones
+python manage.py migrate --noinput
