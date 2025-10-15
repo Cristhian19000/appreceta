@@ -1,0 +1,39 @@
+{% extends 'recetas/base.html' %}
+
+{% block content %}
+    <h1>{% if object %}Editar Receta{% else %}Crear Nueva Receta{% endif %}</h1>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <div class="mb-3">
+            <label for="id_nombre" class="form-label">Nombre</label>
+            {{ form.nombre }}
+        </div>
+        <div class="mb-3">
+            <label for="id_categoria" class="form-label">Categoría</label>
+            {{ form.categoria }}
+        </div>
+        <div class="mb-3">
+            <label for="id_preparacion" class="form-label">Preparación</label>
+            {{ form.preparacion }}
+        </div>
+        <div class="mb-3">
+            <label for="id_imagen" class="form-label">Imagen</label>
+            {{ form.imagen }}
+        </div>
+
+        <button type="submit" class="btn btn-success">Guardar</button>
+        <a href="{% url 'receta-list' %}" class="btn btn-secondary">Cancelar</a>
+    </form>
+
+    <style>
+        /* Estilos simples para que los campos del formulario se vean como los de Bootstrap */
+        input, select, textarea {
+            width: 100%;
+            padding: .375rem .75rem;
+            border: 1px solid #ced4da;
+            border-radius: .25rem;
+        }
+    </style>
+{% endblock %}

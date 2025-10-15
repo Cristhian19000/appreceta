@@ -1,0 +1,41 @@
+{% extends 'recetas/base.html' %}
+
+{% block content %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Nuestras Recetas</h1>
+        <a href="{% url 'receta-create' %}" class="btn btn-primary">Crear Nueva Receta</a>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        {% for receta in recetas %}
+            <div class="col">
+                <div class="card h-100 shadow-sm card-hover">
+                    
+                    {% if receta.imagen %}
+                        <img src="{{ receta.imagen.url }}" class="card-img-top" alt="{{ receta.nombre }}">
+                    {% else %}
+                        <div class="card-img-top placeholder-img d-flex align-items-center justify-content-center">
+                            <span>Sin Imagen</span>
+                        </div>
+                    {% endif %}
+                    
+                    <div class="card-body">
+                        <h5 class="card-title">{{ receta.nombre }}</h5>
+                        <p class="card-text">
+                            <small class="text-muted">{{ receta.categoria.nombre }}</small>
+                        </p>
+                    </div>
+                    <div class="card-footer bg-transparent border-top-0">
+                        <a href="{% url 'receta-detail' receta.pk %}" class="btn btn-dark w-100">Ver Receta</a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12">
+                <div class="alert alert-info" role="alert">
+                    Aún no hay recetas para mostrar. ¡Anímate a <a href="{% url 'receta-create' %}" class="alert-link">crear la primera</a>!
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

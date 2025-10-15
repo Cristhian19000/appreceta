@@ -1,0 +1,12 @@
+{% extends 'recetas/base.html' %}
+
+{% block content %}
+    <h1>Eliminar Receta</h1>
+    <p>¿Estás seguro de que quieres eliminar la receta "{{ object.nombre }}"?</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Confirmar Eliminación</button>
+        <a href="{% url 'receta-detail' object.pk %}" class="btn btn-secondary">Cancelar</a>
+    </form>
+{% endblock %}

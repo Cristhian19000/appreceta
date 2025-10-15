@@ -1,0 +1,17 @@
+{% extends 'recetas/base.html' %}
+
+{% block content %}
+    <h1>{{ object.nombre }}</h1>
+    <p class="text-muted">Categoría: {{ object.categoria.nombre }}</p>
+    
+    {% if object.imagen %}
+        <img src="{{ object.imagen.url }}" class="img-fluid rounded mb-3" style="max-height: 400px;" alt="{{ object.nombre }}">
+    {% endif %}
+
+    <h4>Preparación:</h4>
+    <p>{{ object.preparacion|linebreaks }}</p>
+
+    <a href="{% url 'receta-update' object.pk %}" class="btn btn-warning">Editar</a>
+    <a href="{% url 'receta-delete' object.pk %}" class="btn btn-danger">Eliminar</a>
+    <a href="{% url 'receta-list' %}" class="btn btn-secondary">Volver a la lista</a>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'recetas/base.html' %}
+{% block content %}
+    <h1>Eliminar Categoría</h1>
+    <p>¿Estás seguro de que quieres eliminar la categoría "{{ object.nombre }}"? Esto eliminará también todas las recetas asociadas.</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Confirmar Eliminación</button>
+        <a href="{% url 'categoria-list' %}" class="btn btn-secondary">Cancelar</a>
+    </form>
+{% endblock %}
